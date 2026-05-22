@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>محاكاة المحول الكهربائي بدائرة التوالي - الأستاذ أنور البلوشي</title>
+    <title>محاكاة المحول الكهربائي المتكاملة - الأستاذ أنور البلوشي</title>
     <style>
         :root {
             --bg-color: #f8f9fa;
@@ -112,6 +112,12 @@
             gap: 15px;
         }
 
+        .control-panel h3 {
+            font-size: 18px;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 5px;
+        }
+
         .control-group {
             display: flex;
             flex-direction: column;
@@ -198,9 +204,19 @@
 
         .feedback {
             margin-top: 15px;
-            font-size: 20px;
-            text-align: center;
+            font-size: 19px;
+            text-align: right;
             min-height: 30px;
+            line-height: 1.6;
+        }
+
+        .solution-box {
+            background: #f8d7da;
+            color: #721c24;
+            border: 2px solid #f5c6cb;
+            padding: 15px;
+            border-radius: 6px;
+            margin-top: 10px;
         }
 
         footer {
@@ -218,12 +234,12 @@
 
 <div class="container">
     <header>
-        <h1>المعمل الافتراضي للمحول الكهربائي الموصول على التوالي</h1>
-        <p>تطوير وتحليل فيزيائي: الأستاذ أنور البلوشي (أبو سالم)</p>
+        <h1>المعمل الافتراضي المتكامل للمحول الكهربائي الذكي</h1>
+        <p>تطوير وتحليل فيزيائي شامل: الأستاذ أنور البلوشي</p>
     </header>
 
     <div class="audio-btn-container">
-        <button class="btn" onclick="speakDynamicValues()">🔊 شرح تقسيم الجهد بصوت الأستاذ</button>
+        <button class="btn" onclick="speakDynamicValues()">🔊 شرح تفاصيل الجهد والتيار بصوت البرنامج</button>
     </div>
 
     <div class="simulation-container">
@@ -235,17 +251,17 @@
             <h3>⚙️ لوحة التحكم بالتجربة</h3>
             
             <div class="control-group">
-                <label>جهد المصدر الكلي ($V_{\text{source}}$): <span id="lblVp" style="color:var(--primary)">240</span> V</label>
+                <label>جهد المصدر الكلي (V<sub>source</sub>): <span id="lblVp" style="color:var(--primary)">240</span> V</label>
                 <input type="range" id="slideVp" min="0" max="300" step="10" value="240" oninput="calculateTransformer()">
             </div>
 
             <div class="control-group">
-                <label>عدد لفات الابتدائي ($N_p$): <span id="lblNp" style="color:var(--success)">200</span> لفة</label>
-                <input type="range" id="slideNp" min="20" max="400" step="10" value="200" oninput="calculateTransformer()">
+                <label>عدد لفات الابتدائي (N<sub>p</sub>): <span id="lblNp" style="color:var(--success)">200</span> لفة</label>
+                <input type="range" id="slideNp" min="10" max="400" step="10" value="200" oninput="calculateTransformer()">
             </div>
 
             <div class="control-group">
-                <label>عدد لفات الثانوي ($N_s$): <span id="lblNs" style="color:var(--danger)">50</span> لفة</label>
+                <label>عدد لفات الثانوي (N<sub>s</sub>): <span id="lblNs" style="color:var(--danger)">50</span> لفة</label>
                 <input type="range" id="slideNs" min="10" max="400" step="10" value="50" oninput="calculateTransformer()">
             </div>
         </div>
@@ -253,33 +269,36 @@
 
     <div class="cards-grid">
         <div class="card">
-            <h3>⚡ تحليل الجهد في الدائرة الابتدائية</h3>
-            <p>• جهد المصدر الكلي: <span id="txtVsource">240 V</span></p>
-            <p>• الجهد المستهلك في المصباح (B): <span id="txtVbulbB" style="color: #d9480f;">--</span></p>
-            <p>• الجهد الفعلي الداخل للملف ($V_{\text{in}}$ أو $V_p$): <span id="txtVin" style="color: var(--success); font-size: 18px;">--</span></p>
+            <h3>⚡ الطرف الابتدائي (Input)</h3>
+            <p>• جهد المصدر الكلي (V<sub>source</sub>): <span style="color: var(--primary);">240 V</span></p>
+            <p>• الجهد الفعلي للملف (V<sub>p</sub>): <span id="txtVin" style="color: var(--success);">--</span></p>
+            <p>• تيار الدخول الفرضي (I<sub>p</sub>): <span style="color: purple;">2.0 A</span></p>
+            <p>• القدرة الابتدائية الممررة (P<sub>p</sub> = V<sub>p</sub> × I<sub>p</sub>): <span id="txtPp" style="color: brown;">--</span></p>
         </div>
         <div class="card">
-            <h3>💡 تحليل الدائرة الثانوية والإضاءة</h3>
-            <p>• جهد المخرج المستحث ($V_s$): <span id="txtVs" style="color:var(--primary); font-size: 18px;">--</span></p>
-            <p>• <span id="txtLightComparison" style="color: #856404; background: #fff3cd; padding: 8px; border-radius:4px; display:inline-block; width:95%;">جاري حساب توزيع الطاقة...</span></p>
+            <h3>💡 الطرف الثانوي وحفظ الطاقة (Output)</h3>
+            <p>• جهد المخرج المستحث (V<sub>s</sub>): <span id="txtVs" style="color:var(--primary); font-size: 17px;">--</span></p>
+            <p>• تيار المخرج المحسوب (I<sub>s</sub>): <span id="txtIs" style="color: darkcyan; font-size: 17px;">--</span></p>
+            <p>• القدرة المستحثة الناتجة (P<sub>s</sub> = V<sub>s</sub> × I<sub>s</sub>): <span id="txtPs" style="color: brown;">--</span></p>
+            <p><span id="txtLightComparison" style="color: #856404; background: #fff3cd; padding: 6px; border-radius:4px; display:inline-block; width:95%; font-size:13px;">جاري حساب توزيع الطاقة...</span></p>
         </div>
     </div>
 
     <div class="card" style="overflow-x: auto;">
-        <h3>📐 القوانين الرياضية لربط التوالي بنسبة التحويل</h3>
+        <h3>📐 المعادلات الرياضية المباشرة بناءً على لوحة التحكم</h3>
         <table>
             <thead>
                 <tr>
-                    <th>معادلة توزيع جهد التوالي</th>
-                    <th>معادلة الحث للمحول ($\frac{V_p}{V_s} = \frac{N_p}{N_s}$)</th>
-                    <th>الناتج النهائي لجهد المخرج ($V_s$)</th>
+                    <th>حساب جهد المخرج المستحث</th>
+                    <th>حساب تيار المخرج (علاقة عكسية)</th>
+                    <th>مبدأ حفظ القدرة (المحول المثالي)</th>
                 </tr>
             </thead>
             <tbody>
                 <tr>
-                    <td><span id="formulaSeries">--</span></td>
                     <td><span id="formulaStep">--</span></td>
-                    <td><mark id="formulaResult">--</mark></td>
+                    <td><span id="formulaCurrent">--</span></td>
+                    <td><mark id="formulaPower" style="font-weight: 900; padding: 2px 8px; background-color: #d4edda; color: #155724;">--</mark></td>
                 </tr>
             </tbody>
         </table>
@@ -287,7 +306,7 @@
 
     <div class="quiz-section">
         <h3 style="color: #856404; border-bottom: 2px solid #ffeeba; padding-bottom: 10px;">🎯 تحدي الصف الفوري (توزيع الجهد في التوالي)</h3>
-        <p id="quizQuestion">جاري إعداد سؤال ذكي...</p>
+        <p id="quizQuestion" style="font-size: 17px; line-height: 1.6;">جاري إعداد سؤال ذكي...</p>
         <div class="options-container" id="quizOptions"></div>
         <div class="feedback" id="quizFeedback"></div>
         <div style="text-align: center; margin-top: 20px;">
@@ -305,10 +324,15 @@
     const ctx = canvas.getContext('2d');
     
     let Vsource, Np, Ns, Vin, Vs, VbulbB;
+    let Ip = 2.0; // تيار ابتدائي ثابت فرضياً لتسهيل الحسابات على الطلاب
+    let Is, Pp, Ps;
     let fluxOffset = 0;
     let rayAnimationCounter = 0;
 
-    // تم إضافة التشكيل الكامل هنا لتنطق بدقة متناهية من المتصفح
+    let currentQuizVsource = 0;
+    let currentQuizVbulb = 0;
+    let currentQuizVin = 0;
+
     const correctPhrases = ["أَسْمِيكَ ذِيبْ!", "كَفُؤْ عَلَيْكْ!", "أَنْتَ رَائِعْ!", "كُلَّ يَوْمٍ تَعَالْ!"];
     const wrongPhrases = ["وَأَبُويَ عَلَيْكْ، سِيرْ الْعَبْ!", "يِبَالِكَ ضَرْبْ، رَكِّزْ!", "يَا خَرَابِي، أَعِدِ الْمُحَاوَلَةَ!", "لُزُومْ نَعْلَمْ الشَّيْخَ بِالسَّالِفَةِ!"];
 
@@ -322,33 +346,43 @@
         document.getElementById('lblNs').innerText = Ns;
 
         if (Vsource === 0) {
-            VbulbB = 0;
-            Vin = 0;
-            Vs = 0;
+            VbulbB = 0; Vin = 0; Vs = 0; Is = 0; Pp = 0; Ps = 0;
         } else {
             VbulbB = Math.round(Vsource * 0.25); 
             Vin = Vsource - VbulbB; 
             Vs = Math.round((Vin * Ns) / Np); 
+            
+            // حساب تيار المخرج بناء على النسبة العكسية
+            Is = parseFloat(((Vin * Ip) / (Vs === 0 ? 1 : Vs)).toFixed(1));
+            
+            // حساب القدرة في الطرفين لإثبات حفظ الطاقة للطلاب
+            Pp = Math.round(Vin * Ip);
+            Ps = Math.round(Vs * Is);
         }
 
-        document.getElementById('txtVsource').innerText = Vsource + " V";
-        document.getElementById('txtVbulbB').innerText = VbulbB + " V";
+        // تحديث النصوص في الواجهة
         document.getElementById('txtVin').innerText = Vin + " V";
         document.getElementById('txtVs').innerText = Vs + " V";
+        document.getElementById('txtIs').innerText = Is + " A";
+        document.getElementById('txtPp').innerText = Pp + " W";
+        document.getElementById('txtPs').innerText = Ps + " W";
 
         let lightCompare = "";
         if (Vsource === 0) {
             lightCompare = "المصدر متوقف تماماً عن إمداد الدائرة بالطاقة.";
-        } else if (Vs > VbulbB) {
-            lightCompare = `بما أن جهد المخرج المستحث ($V_s = ${Vs}V$) أعلى من الجهد المستهلك في المصباح الأول ($V_B = ${VbulbB}V$)، فإن المصباح الثانوي (A) سيكون توهجه وأشعته أقوى بكثير.`;
+        } else if (Vs > Vin) {
+            lightCompare = `محول رافع للجهد: الجهد ارتفع والتيار انخفض لتبقى القدرة محفوظة وثابتة في الطرفين.`;
+        } else if (Vs < Vin) {
+            lightCompare = `محول خافض للجهد: الجهد انخفض والتيار ارتفع إلى ${Is} أمبير، مما يجعل توهج المصباح الثانوي قوياً جداً وثابتاً.`;
         } else {
-            lightCompare = `بما أن جهد المخرج المستحث ($V_s = ${Vs}V$) أقل من الجهد المستهلك في المصباح الأول ($V_B = ${VbulbB}V$)، فإن المصباح الثانوي (A) سيكون توهجه خافتاً.`;
+            lightCompare = `محول عازل: تتطابق مقادير الجهد والتيار والقدرة تماماً في الجانبين.`;
         }
         document.getElementById('txtLightComparison').innerText = lightCompare;
 
-        document.getElementById('formulaSeries').innerText = `${Vsource}V = ${VbulbB}V (مصباح) + ${Vin}V (ملف)`;
-        document.getElementById('formulaStep').innerText = `(${Vin} / Vs) = (${Np} / ${Ns})`;
-        document.getElementById('formulaResult').innerText = `Vs = ${Vs} V`;
+        // تحديث الجداول الرياضية الثلاثة بالأسفل
+        document.getElementById('formulaStep').innerText = `Vs = (${Vin} × ${Ns}) / ${Np} = ${Vs} V`;
+        document.getElementById('formulaCurrent').innerText = `Is = (${Vin} × ${Ip}) / ${Vs === 0 ? 1 : Vs} = ${Is} A`;
+        document.getElementById('formulaPower').innerText = `Pp (${Pp} W) = Ps (${Ps} W)`;
     }
 
     function drawSimulation() {
@@ -398,14 +432,15 @@
         ctx.moveTo(coreX + coreW, 225); ctx.lineTo(470, 225); ctx.lineTo(470, 180);
         ctx.stroke();
 
-        let factorA = Vs / 150;
+        // ربط توهج المصباح الثانوي بقيمة التيار الخارجي الفعلي ليعبر عن شدة الإضاءة بدقة هندسية
+        let factorA = Is / 6;
         drawPhETBulb(470, 150, "A (الثانوي)", factorA);
         
         ctx.fillStyle = '#000';
         ctx.font = 'bold 13px Tahoma';
         ctx.fillText(`Vs = ${Vs}V`, 440, 270);
         ctx.fillStyle = 'var(--success)';
-        ctx.fillText(`Vin الفعلي للملف = ${Vin}V`, 170, 280);
+        ctx.fillText(`Vin = ${Vin}V`, 195, 280);
 
         fluxOffset += 0.08;
         rayAnimationCounter += 0.05;
@@ -413,12 +448,15 @@
     }
 
     function drawCoilLayer(x, y, w, h, turns, isBack, type) {
-        let visualTurns = Math.max(4, Math.min(14, Math.floor(turns / 25)));
+        let visualTurns = Math.max(2, Math.min(16, Math.floor(turns / 25)));
+        if (turns <= 20) visualTurns = 2;
+        if (turns > 20 && turns <= 50) visualTurns = 3;
+
         ctx.strokeStyle = '#b87333'; 
         ctx.lineWidth = 4.5;
 
-        let startY = y + 20;
-        let endY = y + h - 20;
+        let startY = y + 15;
+        let endY = y + h - 15;
         let spacing = (endY - startY) / visualTurns;
 
         for (let i = 0; i < visualTurns; i++) {
@@ -485,10 +523,9 @@
 
     function speakDynamicValues() {
         window.speechSynthesis.cancel();
-        let explanation = `مرحباً بكم، معكم الأستاذ أنور البلوشي. لاحظ يا أبا سالم ويا طلابي الأعزاء، ` +
-                          `بما أن المصباح بي متصل على التوالي في الدائرة الابتدائية، فإن جهد المصدر الكلي البالغ ${Vsource} فولت ` +
-                          `ينقسم الآن؛ حيث يستهلك المصباح جزءاً منه يساوي ${VbulbB} فولت ليضيء، ` +
-                          `والباقي وهو ${Vin} فولت يدخل للملف الابتدائي ليمثل الفي إن الفعلي، ومنه ينتج جهد المخرج بالحث.`;
+        let explanation = `مرحباً بكم، معكم شرح البرنامج. لاحظ يا طلابي الأعزاء، أنه عند خفض الجهد ` +
+                          `في الطرف الثانوي، يرتفع تيار المخرج تلقائياً ليبلغ ${Is} أمبير، ` +
+                          `وذلك للحفاظ على ثبات القدرة الكهربائية في كلا الطرفين، حيث تبلغ القدرة الآن ${Pp} واط، محققةً قانون حفظ الطاقة.`;
         
         let utterance = new SpeechSynthesisUtterance(explanation);
         utterance.lang = 'ar-OM';
@@ -499,19 +536,19 @@
     let quizCorrectAnswer = "";
     function generateQuizQuestion() {
         document.getElementById('quizFeedback').innerText = "";
-        const vSources = [200, 300, 160];
+        const vSources = [200, 300, 160, 240, 120];
         
-        let qVsource = vSources[Math.floor(Math.random() * vSources.length)];
-        let qVbulb = Math.round(qVsource * 0.25);
-        let qVin = qVsource - qVbulb;
+        currentQuizVsource = vSources[Math.floor(Math.random() * vSources.length)];
+        currentQuizVbulb = Math.round(currentQuizVsource * 0.25);
+        currentQuizVin = currentQuizVsource - currentQuizVbulb;
         
-        let questionText = `سؤال تحدي التوالي: إذا كان جهد المصدر الكلي $V_{\\text{source}} = ${qVsource}\\text{ V}$، ويستهلك المصباح الموصول على التوالي جهداً قدره $V_{\\text{bulb}} = ${qVbulb}\\text{ V}$، كم يكون مقدار الجهد الفعلي الداخل للملف الابتدائي ($V_{\\text{in}}$)؟`;
+        let questionText = `سؤال تحدي التوالي: إذا كان جهد المصدر الكلي V_source = ${currentQuizVsource} V، ويستهلك المصباح الأول الموصول على التوالي جهداً قدره V_bulb = ${currentQuizVbulb} V، كم يكون مقدار الجهد الفعلي الداخل للملف الابتدائي (V_in)؟`;
         document.getElementById('quizQuestion').innerText = questionText;
 
-        let ansCorrect = `${qVin} فولت`;
-        let ansW1 = `${qVsource} فولت`;
-        let ansW2 = `${qVbulb} فولت`;
-        let ansW3 = `${qVsource + qVbulb} فولت`;
+        let ansCorrect = `${currentQuizVin} فولت`;
+        let ansW1 = `${currentQuizVsource} فولت`;
+        let ansW2 = `${currentQuizVbulb} فولت`;
+        let ansW3 = `${currentQuizVsource + currentQuizVbulb} فولت`;
 
         quizCorrectAnswer = ansCorrect;
         let options = [ansCorrect, ansW1, ansW2, ansW3].sort(() => Math.random() - 0.5);
@@ -537,16 +574,30 @@
             triggerAudioEffect(true, randomCorrect);
         } else {
             let randomWrong = wrongPhrases[Math.floor(Math.random() * wrongPhrases.length)];
-            f.innerHTML = `<span style='color:var(--danger); font-weight:900;'>❌ ${randomWrong} تذكر أننا نطرح الجهد المستهلك من الكلي.</span>`;
+            
+            let solutionHTML = `
+                <div class="solution-box">
+                    <strong>💡 تفصيل طريقة الحل للوصول للجواب الصحيح:</strong><br>
+                    1. تذكر أن المصباح والملف متصلان <strong>على التوالي</strong> مع المصدر.<br>
+                    2. في دائرة التوالي، الجهد الكلي للمصدر يتوزع بين المكونات وفق القانون: <br>
+                    <center><strong>V<sub>source</sub> = V<sub>bulb</sub> + V<sub>in</sub></strong></center>
+                    3. بالتعويض بالأرقام من السؤال الحالي:<br>
+                    <center>${currentQuizVsource} V = ${currentQuizVbulb} V + V<sub>in</sub></center>
+                    4. إذن، للحصول على جهد الملف الفعلي نقوم بالطرح:<br>
+                    <center><strong>V<sub>in</sub> = ${currentQuizVsource} - ${currentQuizVbulb} = <mark>${currentQuizVin} فولت</mark></strong></center>
+                </div>
+            `;
+            
+            f.innerHTML = `<span style='color:var(--danger); font-weight:900;'>❌ ${randomWrong}</span> ${solutionHTML}`;
             triggerAudioEffect(false, randomWrong);
         }
     }
 
     function triggerAudioEffect(isCorrect, textToSpeak) {
-        // تنظيف النص المقروء من الحركات الإضافية التي قد تربك محرك الصوت ببعض المتصفحات، مع الحفاظ على التشكيل الأساسي
-        let u = new SpeechSynthesisUtterance(textToSpeak);
+        let cleanText = textToSpeak.replace(/<[^>]*>/g, "");
+        let u = new SpeechSynthesisUtterance(cleanText);
         u.lang = 'ar-AE'; 
-        u.rate = 0.85; // إبطاء طفيف لتوضيح مخارج الحروف الخليجية
+        u.rate = 0.85; 
         
         let audioCtx = new (window.AudioContext || window.webkitAudioContext)();
         let osc = audioCtx.createOscillator();
